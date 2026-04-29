@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bill</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🧾 Your Bill</h1>
+
+<h2 id="totalAmount"></h2>
+
+<hr>
+
+<h3>Customer Feedback</h3>
+
+<form onsubmit="submitFeedback(event)">
+    Name: <input type="text" required><br><br>
+
+    Rating:
+    <input type="radio" name="rating" required> Excellent
+    <input type="radio" name="rating"> Good
+    <input type="radio" name="rating"> Average<br><br>
+
+    Comments:<br>
+    <textarea rows="4" cols="40"></textarea><br><br>
+
+    <button type="submit">Submit Feedback</button>
+</form>
+
+<script>
+// Get total from URL
+let params = new URLSearchParams(window.location.search);
+let total = params.get("total");
+
+// Display total
+document.getElementById("totalAmount").innerHTML = "Total Amount: ₹" + total;
+
+// Feedback submit
+function submitFeedback(event){
+    event.preventDefault();
+    alert("Thank you for your feedback!");
+}
+</script>
+
+</body>
+</html>

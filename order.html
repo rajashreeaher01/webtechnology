@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Food Order</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<h1>🍴 Food Ordering System</h1>
+
+<form>
+    <h3>Select Food Items:</h3>
+
+    <input type="checkbox" id="pizza"> Pizza (₹200)
+    Quantity: <input type="number" id="pizzaQty" min="0"><br><br>
+
+    <input type="checkbox" id="burger"> Burger (₹100)
+    Quantity: <input type="number" id="burgerQty" min="0"><br><br>
+
+    <input type="checkbox" id="sandwich"> Sandwich (₹80)
+    Quantity: <input type="number" id="sandwichQty" min="0"><br><br>
+
+    <input type="checkbox" id="colddrink"> Cold Drink (₹50)
+    Quantity: <input type="number" id="colddrinkQty" min="0"><br><br>
+
+    <button type="button" onclick="generateBill()">Generate Bill</button>
+</form>
+
+<script>
+function generateBill() {
+    let total = 0;
+
+    if(document.getElementById("pizza").checked){
+        let qty = document.getElementById("pizzaQty").value || 0;
+        total += 200 * qty;
+    }
+
+    if(document.getElementById("burger").checked){
+        let qty = document.getElementById("burgerQty").value || 0;
+        total += 100 * qty;
+    }
+
+    if(document.getElementById("sandwich").checked){
+        let qty = document.getElementById("sandwichQty").value || 0;
+        total += 80 * qty;
+    }
+
+    if(document.getElementById("colddrink").checked){
+        let qty = document.getElementById("colddrinkQty").value || 0;
+        total += 50 * qty;
+    }
+
+    // Redirect to bill page
+    window.location.href = "bill.html?total=" + total;
+}
+</script>
+
+</body>
+</html>
